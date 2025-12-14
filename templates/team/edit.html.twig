@@ -1,0 +1,13 @@
+{% extends 'team/_base.html.twig' %}
+
+{% block title %}Modifier {{ team.nomEquipe }}{% endblock %}
+
+{% block page_title %}Modifier {{ team.nomEquipe }}{% endblock %}
+
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            {{ include('team/_form.html.twig', {'button_label': 'Mettre à jour'}) }}
+        </div>
+    </div>
+{% endblock %}

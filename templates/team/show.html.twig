@@ -1,0 +1,92 @@
+{% extends 'team/_base.html.twig' %}
+
+{% block title %}{{ team.nomEquipe }}{% endblock %}
+
+{% block page_title %}{{ team.nomEquipe }}{% endblock %}
+
+{% block actions %}
+    <a href="{{ path('app_team_edit', {'id': team.id}) }}" class="btn btn-primary me-2">
+        <i class="fas fa-edit me-1"></i> Modifier
+    </a>
+    <a href="{{ path('app_team_index') }}" class="btn btn-outline-secondary">
+        <i class="fas fa-arrow-left me-1"></i> Retour à la liste
+    </a>
+{% endblock %}
+
+{% block content %}
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4 text-center mb-4 mb-md-0">
+                    {% if team.logo %}
+                        <img src="{{ asset('uploads/teams/' ~ team.logo) }}" 
+                             alt="{{ team.nomEquipe }}" 
+                             class="img-fluid rounded shadow" 
+                             style="max-height: 200px;">
+                    {% else %}
+                        <div class="bg-light rounded d-flex align-items-center justify-content-center" 
+                             style="width: 200px; height: 200px; margin: 0 auto;">
+                            <i class="fas fa-image fa-4x text-muted"></i>
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="col-md-8">
+                    <table class="table table-borderless">
+                        <tr>
+                            <th class="w-25">Nom de l'équipe</th>
+                            <td>{{ team.nomEquipe }}</td>
+                        </tr>
+                        <tr>
+                            <th>Pays</th>
+                            <td>{{ team.pays }}</td>
+                        </tr>
+                        <tr>
+                            <th>Date de création</th>
+                            <td>{{ team.createdAt|date('d/m/Y H:i') }}</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <h5 class="border-bottom pb-2 mb-3">Joueurs</h5>
+                {% if team.players|length > 0 %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Nom</th>
+                                    <th>Poste</th>
+                                    <th>Nationalité</th>
+                                    <th class="text-end">Salaire</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for player in team.players %}
+                                    <tr>
+                                        <td>
+                                            {% if player.photo %}
+                                                <img src="{{ asset('uploads/players/' ~ player.photo) }}" 
+                                                     alt="{{ player.nomJoueur }}" 
+                                                     class="rounded-circle me-2" 
+                                                     style="width: 30px; height: 30px; object-fit: cover;">
+                                            {% endif %}
+                                            {{ player.nomJoueur }}
+                                        </td>
+                                        <td>{{ player.poste }}</td>
+                                        <td>{{ player.nationalite }}</td>
+                                        <td class="text-end">{{ player.salaire|number_format(2, ',', ' ') }} €</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="alert alert-info">
+                        Aucun joueur n'a encore été ajouté à cette équipe.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

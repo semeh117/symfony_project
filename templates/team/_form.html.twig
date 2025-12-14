@@ -1,0 +1,70 @@
+{{ form_start(form) }}
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    {{ form_row(form.nomEquipe, {
+                        'label': 'Nom de l\'équipe',
+                        'attr': {
+                            'class': 'form-control',
+                            'placeholder': 'Entrez le nom de l\'équipe'
+                        }
+                    }) }}
+                </div>
+                <div class="col-md-6">
+                    {{ form_row(form.pays, {
+                        'label': 'Pays',
+                        'attr': {
+                            'class': 'form-control',
+                            'placeholder': 'Entrez le pays'
+                        }
+                    }) }}
+                </div>
+            </div>
+
+            <div class="row mt-3">
+                <div class="col-md-6">
+                    {{ form_row(form.logo, {
+                        'label': 'Logo de l\'équipe',
+                        'required': false,
+                        'attr': {
+                            'class': 'form-control',
+                            'onchange': 'previewImage(this)'
+                        }
+                    }) }}
+                    {% if form.vars.data and form.vars.data.logo %}
+                        <div class="mt-2">
+                            <img id="logo-preview" src="{{ asset('uploads/teams/' ~ form.vars.data.logo) }}" 
+                                 alt="{{ form.vars.data.nomEquipe }}" class="img-thumbnail" style="max-height: 100px;">
+                        </div>
+                    {% else %}
+                        <div class="mt-2">
+                            <img id="logo-preview" src="#" alt="Aperçu du logo" class="img-thumbnail d-none" style="max-height: 100px;">
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="card-footer text-end">
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-save me-1"></i> {{ button_label|default('Enregistrer') }}
+            </button>
+        </div>
+    </div>
+{{ form_end(form) }}
+
+{% block javascripts %}
+    <script>
+        function previewImage(input) {
+            const preview = document.getElementById('logo-preview');
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.classList.remove('d-none');
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    </script>
+{% endblock %}

@@ -1,0 +1,97 @@
+{{ form_start(form) }}
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    {{ form_row(form.nomJoueur, {
+                        'label': 'Nom du joueur',
+                        'attr': {
+                            'class': 'form-control',
+                            'placeholder': 'Entrez le nom du joueur'
+                        }
+                    }) }}
+                </div>
+                <div class="col-md-6">
+                    {{ form_row(form.salaire, {
+                        'label': 'Salaire (€)',
+                        'attr': {
+                            'class': 'form-control',
+                            'placeholder': 'Saisir le salaire'
+                        }
+                    }) }}
+                </div>
+            </div>
+
+            <div class="row mt-3">
+                <div class="col-md-6">
+                    {{ form_row(form.poste, {
+                        'label': 'Poste',
+                        'attr': {
+                            'class': 'form-select'
+                        }
+                    }) }}
+                </div>
+                <div class="col-md-6">
+                    {{ form_row(form.nationalite, {
+                        'label': 'Nationalité',
+                        'attr': {
+                            'class': 'form-control',
+                            'placeholder': 'Pays du joueur'
+                        }
+                    }) }}
+                </div>
+            </div>
+
+            <div class="row mt-3">
+                <div class="col-md-6">
+                    {{ form_row(form.team, {
+                        'label': 'Équipe',
+                        'attr': {
+                            'class': 'form-select'
+                        }
+                    }) }}
+                </div>
+                <div class="col-md-6">
+                    {{ form_row(form.photoFile, {
+                        'label': 'Photo du joueur',
+                        'attr': {
+                            'class': 'form-control',
+                            'onchange': 'previewImage(this)'
+                        }
+                    }) }}
+                    {% if form.vars.data and form.vars.data.photo %}
+                        <div class="mt-2">
+                            <img id="photo-preview" src="{{ asset('uploads/players/' ~ form.vars.data.photo) }}" 
+                                 alt="{{ form.vars.data.nomJoueur }}" class="img-thumbnail" style="max-height: 100px;">
+                        </div>
+                    {% else %}
+                        <div class="mt-2">
+                            <img id="photo-preview" src="#" alt="Aperçu de la photo" class="img-thumbnail d-none" style="max-height: 100px;">
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="card-footer text-end">
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-save me-1"></i> {{ button_label|default('Enregistrer') }}
+            </button>
+        </div>
+    </div>
+{{ form_end(form) }}
+
+{% block javascripts %}
+    <script>
+        function previewImage(input) {
+            const preview = document.getElementById('photo-preview');
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.classList.remove('d-none');
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    </script>
+{% endblock %}
